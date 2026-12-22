@@ -13,6 +13,14 @@ class IconSourceRulesTest(unittest.TestCase):
         (output / "com.example").mkdir(parents=True)
         return packages, output
 
+    def test_outline_png_is_removed_from_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            packages, output = self.make_tree(Path(tmp))
+            outline = output / "com.example/outline.png"
+            outline.touch()
+            sync_package_icons(packages, output)
+            self.assertFalse(outline.exists())
+
     def test_deleted_source_removes_stale_output(self):
         with tempfile.TemporaryDirectory() as tmp:
             packages, output = self.make_tree(Path(tmp))

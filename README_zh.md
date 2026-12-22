@@ -63,7 +63,7 @@
 
 ## 图标对比工具
 
-运行 `python3 scripts/compare_icons.py <来源目录> <目标目录>`。工具按 SHA-256 和解码后的尺寸/RGBA 像素区分文件冲突；像素完全相同但编码不同的图片会保留左右两侧原文件，但从冲突列表和预览中省略。SVG 仍按格式冲突保护，不进行像素比较。`--no-move` 可只读查看。`outline.png` 会从扫描、搬移及冲突处理中过滤掉。依赖 Pillow（`PIL`）。
+运行 `python3 scripts/compare_icons.py <来源目录> <目标目录>`。工具按 SHA-256 和解码后的尺寸/RGBA 像素区分文件冲突；像素完全相同但编码不同的图片会保留左右两侧原文件，但从冲突列表和预览中省略。SVG 仍按格式冲突保护，不进行像素比较。`--no-move` 可只读查看。`outline.png` 和 `game_app.png` 会从扫描、搬移及冲突处理中过滤掉。依赖 Pillow（`PIL`）。
 
 ## 免责声明
 

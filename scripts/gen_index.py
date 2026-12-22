@@ -71,7 +71,7 @@ def build_package(pkg_dir: Path) -> dict:
     total_files = 0
 
     for file_path in sorted(pkg_dir.iterdir(), key=lambda item: item.name):
-        if not file_path.is_file() or file_path.suffix != ".png" or file_path.name == "outline.png":
+        if not file_path.is_file() or file_path.suffix != ".png" or file_path.name in {"outline.png", "game_app.png"}:
             continue
 
         total_files += 1

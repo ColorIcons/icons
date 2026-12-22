@@ -66,6 +66,40 @@ class CompareIconsTest(unittest.TestCase):
             self.assertEqual((left / "pkg/nested/icon.png").read_bytes(), b"left")
             self.assertFalse((left / "only-right.png").exists())
 
+    def test_outline_png_is_excluded_from_scan_and_adoption(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            left, right = Path(tmp) / "left", Path(tmp) / "right"
+            left.mkdir()
+            right.mkdir()
+            Image.new("RGBA", (1, 1), "red").save(left / "outline.png")
+            Image.new("RGBA", (1, 1), "blue").save(right / "outline.png")
+            self.assertEqual(index_data(left, right), [])
+            self.assertFalse(copy_single_conflict(left, right, "outline.png", "left"))
+            result = move_non_conflicting(left, right)
+            self.assertEqual(result["moved"], [])
+            self.assertTrue((left / "outline.png").exists())
+            self.assertTrue((right / "outline.png").exists())
+
+    def test_pixel_identical_pngs_are_kept_and_not_actionable(self):
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            left, right = Path(tmp) / "left", Path(tmp) / "right"
+            left.mkdir()
+            right.mkdir()
+            image = Image.new("RGBA", (3, 2), (40, 80, 120, 255))
+            image.save(left / "same.png", compress_level=0)
+            image.save(right / "same.png", compress_level=9)
+            self.assertNotEqual((left / "same.png").read_bytes(), (right / "same.png").read_bytes())
+            self.assertEqual(index_data(left, right), [])
+            self.assertFalse(copy_single_conflict(left, right, "same.png", "left"))
+            self.assertNotEqual((left / "same.png").read_bytes(), (right / "same.png").read_bytes())
+            self.assertTrue((left / "same.png").is_file())
+            self.assertTrue((right / "same.png").is_file())
+            self.assertEqual(move_non_conflicting(left, right)["conflicts"], ["same.png"])
+
     def test_single_choice_changes_only_selected_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             left, right = Path(tmp) / "left", Path(tmp) / "right"
@@ -173,6 +207,12 @@ class CompareIconsTest(unittest.TestCase):
         self.assertIn("new IntersectionObserver", script)
         self.assertIn("i += 12", script)
         self.assertIn("image.decoding = 'async'", script)
+
+    def test_pixel_identical_files_are_omitted_from_preview(self):
+        from compare_icons import PAGE
+
+        script = PAGE.split("<script>", 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("file.pixel_identical", script)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ from urllib.parse import quote, unquote, urlsplit
 from PIL import Image, UnidentifiedImageError
 
 IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"}
-EXCLUDED_NAMES = {"outline.png"}
+EXCLUDED_NAMES = {"outline.png", "game_app.png"}
 
 
 def image_path(root: Path, relative: str) -> Path:

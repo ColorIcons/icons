@@ -65,7 +65,7 @@ Then follow the specifications below:
 
 ## Icon comparison
 
-Run `python3 scripts/compare_icons.py <source-dir> <target-dir>`. It compares SHA-256 and decoded dimensions/RGBA pixels. Byte-different but pixel-identical images keep both originals but are omitted from the conflict list and previews. SVG format conflicts remain protected and are not pixel-compared. Use `--no-move` for read-only review. Files named `outline.png` are excluded from scanning, moving, and conflict handling. Pillow (`PIL`) is required.
+Run `python3 scripts/compare_icons.py <source-dir> <target-dir>`. It compares SHA-256 and decoded dimensions/RGBA pixels. Byte-different but pixel-identical images keep both originals but are omitted from the conflict list and previews. SVG format conflicts remain protected and are not pixel-compared. Use `--no-move` for read-only review. Files named `outline.png` and `game_app.png` are excluded from scanning, moving, and conflict handling. Pillow (`PIL`) is required.
 
 ## Disclaimer
 

@@ -124,6 +124,9 @@ jobs:
             done < <(find packages -type f -name '*.svg' -print0)
           fi
 
+          echo "===== Removing excluded package images ====="
+          find out/packages -type f \( -name 'outline.png' -o -name 'game_app.png' \) -delete
+
           echo "===== Removing empty package output directories ====="
           find out/packages -type d -empty -delete
 

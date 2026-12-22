@@ -12,7 +12,7 @@ def sync_package_icons(packages: Path, output: Path) -> None:
 
     for png in output.rglob("*.png"):
         source = packages / png.relative_to(output)
-        if png.is_file() and (png.name == "outline.png" or (not source.is_file() and not source.with_suffix(".svg").is_file())):
+        if png.is_file() and (png.name in {"outline.png", "game_app.png"} or (not source.is_file() and not source.with_suffix(".svg").is_file())):
             png.unlink()
 
 
