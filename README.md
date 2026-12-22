@@ -63,6 +63,10 @@ Then follow the specifications below:
 > Naming example: To adapt a 2x2 Monet icon, name it `monochrome_2x2.png` or `monochrome_2x2.svg`.
 
 
+## Icon comparison
+
+Run `python3 scripts/compare_icons.py <source-dir> <target-dir>`. It compares SHA-256 and decoded dimensions/RGBA pixels. Byte-different but pixel-identical images keep both originals but are omitted from the conflict list and previews. SVG format conflicts remain protected and are not pixel-compared. Use `--no-move` for read-only review. Files named `outline.png` are excluded from scanning, moving, and conflict handling. Pillow (`PIL`) is required.
+
 ## Disclaimer
 
 All application icons and related visual assets belong to their respective original developers or copyright holders.  
