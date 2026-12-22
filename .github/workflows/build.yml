@@ -23,12 +23,12 @@ jobs:
       #   Checkout
       # ----------------------------
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Checkout previous deploy
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
         continue-on-error: true
         with:
           ref: gh-pages
@@ -62,6 +62,9 @@ jobs:
       # ----------------------------
       #   Build assets
       # ----------------------------
+      - name: Test icon source rules
+        run: python3 -m unittest discover -s scripts -p 'test_icon_source_rules.py'
+
       - name: Build assets
         run: |
           set -e
@@ -97,40 +100,11 @@ jobs:
             ~/.cargo/bin/resvg "$file" "$out_file"
           }
 
-          delete_generated_svg_png() {
-            file="$1"
-            out_file="out/${file%.svg}.png"
-            echo "Delete generated output for $file"
-            rm -f "$out_file"
-          }
+          python3 scripts/sync_package_icons.py .
 
-          build_package_dir() {
-            srcdir="$1"
-            pkg=$(basename "$srcdir")
-            outdir="out/packages/$pkg"
-            mkdir -p "$outdir"
-
-            echo ">> Package: $pkg"
-
-            for file in "$srcdir"/*.png; do
-              [ -f "$file" ] || continue
-              cp "$file" "$outdir/"
-            done
-          }
-
-          echo "===== Removing deleted SVG outputs ====="
-          if [ "$BUILD_MODE" != "full" ] && [ ${#DIFF_ARGS[@]} -gt 0 ]; then
-            while IFS= read -r -d '' file; do
-              delete_generated_svg_png "$file"
-            done < <(git diff --no-renames --name-only -z --diff-filter=D "${DIFF_ARGS[@]}" -- ':(glob)packages/**/*.svg')
-          fi
-
-          echo "===== Processing packages ====="
+          echo "===== Copying PNG sources ====="
           if [ -d packages ]; then
-            for dir in packages/*; do
-              [ -d "$dir" ] || continue
-              build_package_dir "$dir"
-            done
+            rsync -am --checksum --include='*/' --include='*.png' --exclude='*' packages/ out/packages/
           fi
 
           echo "===== Converting changed SVG files ====="

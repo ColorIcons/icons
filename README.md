@@ -20,8 +20,9 @@ It includes classic, dark mode, Material, and Monet dynamic color icons.
 ```
 ├── packages # Icon packages (named by application package name)
 │ └── com.example # Example package name
-│ ├── monochrome.svg
-│ └── recfg.svg
+│ ├── monochrome.png   # bitmap source
+│ ├── recfg.svg        # vector source
+│ └── mat_2x2.png      # alternate sizes are supported
 ├── required # Required extra adaptation files
 ├── scripts # Automation scripts (HTML/Manifest/Index generation)
 └── README.md
@@ -29,7 +30,7 @@ It includes classic, dark mode, Material, and Monet dynamic color icons.
 
 ## Contribution Guidelines
 
-When adapting a new application, create a new folder under `packages`. The repository no longer separates `global/package`; all icons are treated as package content. Software-specific loose adaptation files belong in `required/` and are published as mandatory downloads.
+When adapting a new application, create a new folder under `packages`. The repository no longer separates `global/package`; all icons are treated as package content. Software-specific loose adaptation files belong in `required/` and are published as mandatory downloads. Use PNG for bitmap artwork and SVG only for artwork that benefits from vector editing. Do not add both formats with the same filename stem.
 
 File grouping rules:
 
@@ -52,21 +53,15 @@ Then follow the specifications below:
 
 ### 2. File Naming Rules
 
-- Classic icons: background `recbg.svg` / foreground `recfg.svg` (supports all sizes)
-- Dark mode: foreground only `rec_night.svg` (supports all sizes)
-- Monet icons: `monochrome.svg` (supports all sizes)
-- Material icons: `mat.svg` (only supports 1x1)
+- Classic icons: background `recbg.png` / foreground `recfg.png` (supports all sizes)
+- Dark mode: foreground only `rec_night.png` (supports all sizes)
+- Monet icons: `monochrome.png` (supports all sizes)
+- Material icons: `mat.png` (only supports 1x1)
+- Append `_1x2`, `_2x1`, or `_2x2` before the extension for other sizes, for example `monochrome_2x2.png`.
+- SVG is supported for vector artwork; PNG is recommended for bitmap artwork.
 
-> Naming example: To adapt a 2x2 Monet icon, name it `monochrome_2x2.svg`.
+> Naming example: To adapt a 2x2 Monet icon, name it `monochrome_2x2.png` or `monochrome_2x2.svg`.
 
-### 3. SVG Conversion Tool
-
-If the SVG format is difficult to draw directly, you can use the built-in conversion script to convert PNG files to SVG:
-
-- Script Path: scripts/convert_svg.py
-- Usage: `scripts/convert_svg.py <target_directory>`
-
-> Before using the conversion script, please ensure that `Pillow` and `zopfli` are installed in your environment.
 
 ## Disclaimer
 

@@ -20,8 +20,9 @@
 ```
 ├── packages         # 图标包目录（以应用包名命名）
 │   └── com.example  # 示例包名
-│       ├── monochrome.svg
-│       └── recfg.svg
+│       ├── monochrome.png   # 位图源文件
+│       ├── recfg.svg        # 矢量源文件
+│       └── mat_2x2.png      # 支持其他尺寸后缀
 ├── required         # 必须下载的额外适配文件
 ├── scripts          # 自动化脚本 (HTML/Manifest/Index 生成)
 └── README.md
@@ -29,7 +30,7 @@
 
 ## 贡献指南
 
-适配新应用时，请在 `packages` 目录下新建包名文件夹。仓库不再区分 `global/package`；所有图标都属于包内容。原先那类顶层软件专用适配文件统一放在 `required/`，并作为必须下载资源发布。
+适配新应用时，请在 `packages` 目录下新建包名文件夹。仓库不再区分 `global/package`；所有图标都属于包内容。原先那类顶层软件专用适配文件统一放在 `required/`，并作为必须下载资源发布。位图图标直接使用 PNG 维护；只有需要矢量编辑的图标才使用 SVG。同一包内不可同时存在同名 PNG 和 SVG。
 
 文件分组规则如下：
 
@@ -51,21 +52,14 @@
 
 2. 文件命名规则
 
-- 经典图标：背景 recbg.svg / 前景 recfg.svg（支持所有尺寸）
-- 暗色模式：仅需前景 rec_night.svg（支持所有尺寸）
-- 莫奈图标：monochrome.svg（支持所有尺寸）
-- 材料图标：mat.svg（仅支持 1x1 ）
+- 经典图标：背景 `recbg.png` / 前景 `recfg.png`（支持所有尺寸）
+- 暗色模式：仅需前景 `rec_night.png`（支持所有尺寸）
+- 莫奈图标：`monochrome.png`（支持所有尺寸）
+- 材料图标：`mat.png`（仅支持 1x1）
+- 其他尺寸在扩展名前添加 `_1x2`、`_2x1` 或 `_2x2`，例如 `monochrome_2x2.png`。
+- SVG 仍可用于真正的矢量图标；位图图标建议直接维护为 PNG。
 
-> 命名示例：如需适配 2x2 的莫奈图标，命名为 monochrome_2x2.svg。
-
-### 3. SVG 转换工具
-
-如果直接绘制 SVG 格式比较困难，可以使用内置的转换脚本将 PNG 文件转换为 SVG：
-
-- 脚本路径：scripts/convert_svg.py
-- 用法：`scripts/convert_svg.py <目标目录>`
-
-> 在使用转换脚本前，请确保环境中已安装 `Pillow` 和 `zopfli`
+> 命名示例：如需适配 2x2 的莫奈图标，命名为 `monochrome_2x2.png` 或 `monochrome_2x2.svg`。
 
 ## 免责声明
 
