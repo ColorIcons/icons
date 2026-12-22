@@ -33,7 +33,7 @@ def generate_variants(source: Path) -> list[Path]:
     outputs = []
 
     for suffix, (size, scale) in VARIANTS.items():
-        resized = icon.resize((icon.width * scale, icon.height * scale), Image.Resampling.LANCZOS)
+        resized = icon.resize((round(icon.width * scale * 0.8), round(icon.height * scale * 0.8)), Image.Resampling.LANCZOS)
         canvas = Image.new("RGBA", size, (0, 0, 0, 0))
         canvas.alpha_composite(resized, ((size[0] - resized.width) // 2, (size[1] - resized.height) // 2))
         output = source.with_name(f"{source.stem}_{suffix}.png")
