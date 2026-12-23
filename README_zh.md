@@ -61,6 +61,12 @@
 
 > 命名示例：如需适配 2x2 的莫奈图标，命名为 `monochrome_2x2.png` 或 `monochrome_2x2.svg`。
 
+## SVG 优化
+
+运行 `python3 scripts/optimize_svg.py` 预览 `packages/` 下的压缩结果；加 `--write` 才会覆盖 SVG，也可传入其他图标目录。只有文件变小且构建使用的 `resvg` 生成的 PNG 完全一致，才采用压缩结果；否则尝试保守压缩，仍不一致则保留原文件。脚本不会改动 PNG 源文件，重复执行也不会再改写已优化的文件。
+
+需要 Python 3、Node.js/npm 和 PATH 上的 `resvg`。首次运行需下载固定版本的 SVGO。CI 在 SVG 转 PNG 前运行优化，不会提交改动。
+
 ## 图标对比工具
 
 运行 `python3 scripts/compare_icons.py <来源目录> <目标目录>`。工具按 SHA-256 和解码后的尺寸/RGBA 像素区分文件冲突；像素完全相同但编码不同的图片会保留左右两侧原文件，但从冲突列表和预览中省略。SVG 仍按格式冲突保护，不进行像素比较。`--no-move` 可只读查看。`outline.png` 和 `game_app.png` 会从扫描、搬移及冲突处理中过滤掉。依赖 Pillow（`PIL`）。

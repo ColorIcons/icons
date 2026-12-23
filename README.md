@@ -63,6 +63,12 @@ Then follow the specifications below:
 > Naming example: To adapt a 2x2 Monet icon, name it `monochrome_2x2.png` or `monochrome_2x2.svg`.
 
 
+## SVG optimization
+
+Run `python3 scripts/optimize_svg.py` to preview savings under `packages/`. Add `--write` to replace SVGs, or pass another icon directory. The script accepts only smaller SVGs that produce exactly the same PNG with `resvg`. If aggressive compression changes the output, it tries conservative compression and otherwise keeps the original. Re-running does not rewrite already optimized files, and source PNGs are not touched.
+
+Requires Python 3, Node.js/npm, and `resvg` on PATH, with a first-run download of the pinned SVGO version. CI runs optimization before rendering SVGs to PNG and does not commit the changes.
+
 ## Icon comparison
 
 Run `python3 scripts/compare_icons.py <source-dir> <target-dir>`. It compares SHA-256 and decoded dimensions/RGBA pixels. Byte-different but pixel-identical images keep both originals but are omitted from the conflict list and previews. SVG format conflicts remain protected and are not pixel-compared. Use `--no-move` for read-only review. Files named `outline.png` and `game_app.png` are excluded from scanning, moving, and conflict handling. Pillow (`PIL`) is required.

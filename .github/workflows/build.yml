@@ -42,6 +42,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Setup Node.js for SVG optimization
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
       # ----------------------------
       #   Cache resvg
       # ----------------------------
@@ -58,12 +63,19 @@ jobs:
           if [ ! -f ~/.cargo/bin/resvg ]; then
             cargo install resvg --locked
           fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
       # ----------------------------
       #   Build assets
       # ----------------------------
       - name: Test icon source rules
         run: python3 -m unittest discover -s scripts -p 'test_icon_source_rules.py'
+
+      - name: Test SVG optimization
+        run: python3 -B -m unittest discover -s scripts -p 'test_optimize_svg.py'
+
+      - name: Optimize source SVGs
+        run: python3 scripts/optimize_svg.py --write
 
       - name: Build assets
         run: |
@@ -97,7 +109,7 @@ jobs:
             out_file="out/${file%.svg}.png"
             mkdir -p "$(dirname "$out_file")"
             echo "Convert $file -> $out_file"
-            ~/.cargo/bin/resvg "$file" "$out_file"
+            resvg "$file" "$out_file"
           }
 
           python3 scripts/sync_package_icons.py .
