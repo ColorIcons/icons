@@ -44,12 +44,14 @@ Then follow the specifications below:
 
 ### 1. Size Specifications
 
-| Size | Pixels  |
-| ---- | ------- |
-| 1x1  | 240x240 |
-| 1x2  | 240x820 |
-| 2x1  | 820x240 |
-| 2x2  | 704x704 |
+Scale the visible artwork proportionally so its longest side matches the recommended length below, then center it on the canvas. Adjust the artwork size if needed for visual balance, but keep the canvas dimensions fixed.
+
+| Size | Canvas (px) | Longest side of artwork (px) |
+| ---- | ----------- | ---------------------------- |
+| 1x1  | 240x240     | 90                           |
+| 1x2  | 240x820     | 160                          |
+| 2x1  | 820x240     | 160                          |
+| 2x2  | 704x704     | 320                          |
 
 ### 2. File Naming Rules
 
